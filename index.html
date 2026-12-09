@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="author" content="Basidi Hicham" />
-  <title>إشعار الحقوق — أكاديمية توكوسو للتكوين والاستشارات</title>
+  <title>منصة دروس الرياضة والفيديوهات وإشعار الحقوق — أكاديمية توكوسو</title>
   <style>
     :root {
       --royal-blue: #0b1f4d;
@@ -12,7 +12,7 @@
       --turquoise: #00d2c6;
       --gold: #f5c451;
       --silver: #cbd5e1;
-      --glass-bg: rgba(15, 36, 84, 0.52);
+      --glass-bg: rgba(15, 36, 84, 0.56);
       --glass-border: rgba(245, 196, 81, 0.35);
     }
 
@@ -27,41 +27,41 @@
       font-family: "Segoe UI", Tahoma, Arial, sans-serif;
       color: #f8fafc;
       background:
-        radial-gradient(circle at 15% 20%, rgba(0, 210, 198, 0.18), transparent 40%),
-        radial-gradient(circle at 85% 80%, rgba(245, 196, 81, 0.16), transparent 45%),
+        radial-gradient(circle at 12% 18%, rgba(0, 210, 198, 0.18), transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba(245, 196, 81, 0.16), transparent 45%),
         linear-gradient(135deg, var(--deep-navy), var(--royal-blue));
-      display: flex;
-      align-items: center;
-      justify-content: center;
       padding: 24px;
       line-height: 1.75;
     }
 
-    .rights-card {
-      width: 100%;
-      max-width: 780px;
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: grid;
+      gap: 24px;
+    }
+
+    .glass-card {
       background: var(--glass-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--glass-border);
       border-top: 3px solid var(--gold);
       border-radius: 20px;
-      padding: 28px 30px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      padding: 26px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
     }
 
-    .rights-header {
+    .header-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      border-bottom: 1px solid rgba(203, 213, 225, 0.18);
-      padding-bottom: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 12px;
     }
 
-    .rights-badge {
+    .badge {
       display: inline-block;
       padding: 5px 14px;
       border-radius: 999px;
@@ -71,15 +71,160 @@
       background: linear-gradient(90deg, var(--gold), #ffe08a);
     }
 
-    .rights-title {
-      font-size: 1.35rem;
+    h1, h2 {
       color: var(--turquoise);
       font-weight: 700;
     }
 
+    h1 {
+      font-size: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(203, 213, 225, 0.18);
+      padding-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--silver);
+      font-size: 0.98rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 210, 198, 0.35);
+      background: rgba(6, 16, 40, 0.65);
+      color: #f8fafc;
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      border: 1px solid rgba(0, 210, 198, 0.4);
+      background: rgba(6, 16, 40, 0.6);
+      color: #e2e8f0;
+      padding: 9px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .btn.active,
+    .btn:hover {
+      background: linear-gradient(90deg, var(--turquoise), #38bdf8);
+      color: var(--deep-navy);
+      border-color: transparent;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .panel {
+      display: none;
+      background: rgba(6, 16, 40, 0.48);
+      border: 1px solid rgba(0, 210, 198, 0.22);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .panel h3 {
+      color: var(--gold);
+      margin-bottom: 10px;
+      font-size: 1.12rem;
+    }
+
+    .panel p,
+    .panel li {
+      color: #e2e8f0;
+      margin-bottom: 8px;
+    }
+
+    .panel ul {
+      padding-right: 20px;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .video-box {
+      background: rgba(6, 16, 40, 0.55);
+      border: 1px solid rgba(245, 196, 81, 0.25);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .video-box h4 {
+      color: var(--turquoise);
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .video-box p {
+      font-size: 0.88rem;
+      color: var(--silver);
+      margin-bottom: 10px;
+    }
+
+    .video-link-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .video-url-input {
+      flex: 1 1 160px;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(0, 210, 198, 0.3);
+      background: rgba(15, 36, 84, 0.6);
+      color: #fff;
+      font-size: 0.85rem;
+    }
+
+    .video-frame-wrap {
+      margin-top: 10px;
+      border-radius: 10px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .video-frame-wrap.visible {
+      display: block;
+    }
+
+    .video-frame-wrap iframe {
+      width: 100%;
+      height: 190px;
+      border: 0;
+    }
+
     .rights-list {
       list-style: none;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .rights-list li {
@@ -102,7 +247,7 @@
       border-radius: 14px;
       padding: 16px 18px;
       color: #fee2e2;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .legal-warning-title {
@@ -112,7 +257,7 @@
       display: block;
     }
 
-    .rights-footer {
+    .footer-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -126,32 +271,241 @@
 
     .creator-tag {
       color: var(--gold);
-      font-weight: 600;
+      font-weight: 700;
+    }
+
+    @media print {
+      .toolbar, .tabs, .video-link-row, .btn {
+        display: none !important;
+      }
+      .panel {
+        display: block !important;
+        margin-bottom: 14px;
+      }
+      body {
+        background: #fff;
+        color: #000;
+      }
+      .glass-card, .panel, .video-box, .rights-list li, .legal-warning {
+        background: #fff;
+        color: #000;
+        box-shadow: none;
+      }
     }
   </style>
 </head>
 <body>
-  <section class="rights-card" aria-label="إشعار حقوق الملكية الفكرية">
-    <div class="rights-header">
-      <h1 class="rights-title">إشعار حقوق الملكية الفكرية والاستخدام</h1>
-      <span class="rights-badge">TUCOSO ACADEMY</span>
-    </div>
+  <div class="container">
+    <!-- رأس الصفحة وأدوات الوصول -->
+    <header class="glass-card">
+      <div class="header-top">
+        <h1>منصة دروس الرياضة والفيديوهات والموارد التدريبية</h1>
+        <span class="badge">TUCOSO ACADEMY</span>
+      </div>
+      <p class="subtitle">
+        محتوى تكويني وبيداغوجي لأساتذة الرياضة والمتدربين — بإشراف وتأطير <strong>أ. عبد العزيز الطيبي (Abdelaziz Tayebi)</strong> داخل <strong>أكاديمية توكوسو للتكوين والاستشارات</strong>.
+      </p>
 
-    <ul class="rights-list">
-      <li><strong>الأستاذ / المعد:</strong> عبد العزيز الطيبي (Abdelaziz Tayebi).</li>
-      <li><strong>المؤسسة:</strong> أكاديمية توكوسو للتكوين والاستشارات (TUCOSO ACADEMY).</li>
-      <li><strong>الكتب والمراجع:</strong> تعود حقوق المؤلفين والناشرين الأصليين لجميع الكتب والمراجع والدراسات والمصادر المعتمدة في هذه الدروس.</li>
-    </ul>
+      <div class="toolbar">
+        <input id="searchBox" class="search-input" type="text" placeholder="ابحث في الدروس أو المحاور أو الفيديوهات..." oninput="filterContent()" />
+        <button class="btn" onclick="window.print()">طباعة / حفظ PDF</button>
+      </div>
+    </header>
 
-    <div class="legal-warning">
-      <span class="legal-warning-title">تنبيه قانوني صارم:</span>
-      يُمنع منعاً كلياً نشر أو نسخ أو إعادة إنتاج أو تصوير أو توزيع أو مشاركة هذه الدروس كلياً أو جزئياً بأي وسيلة كانت إلا بإذن رسمي مسبق من المؤسسة، وكل من يخالف ذلك يعرّض نفسه للمساءلة والمتابعة القانونية وفق القوانين الجاري بها العمل.
-    </div>
+    <!-- الدروس والمواد المرفقة -->
+    <main class="glass-card" id="searchableSection">
+      <h2>الدروس والمواد التكوينية</h2>
 
-    <div class="rights-footer">
-      <span>جميع الحقوق محفوظة © أكاديمية توكوسو للتكوين والاستشارات &amp; أ. عبد العزيز الطيبي</span>
-      <span class="creator-tag">Created by Basidi Hicham</span>
-    </div>
-  </section>
+      <div class="tabs" role="tablist" aria-label="أقسام الدروس والمواد">
+        <button class="btn active" onclick="showPanel('coaching', this)">Coaching sportif</button>
+        <button class="btn" onclick="showPanel('psy-sport', this)">La psychologie sportive</button>
+        <button class="btn" onclick="showPanel('echauffement', this)">L'échauffement en athlétisme</button>
+        <button class="btn" onclick="showPanel('psy-scolaire', this)">La psychologie scolaire</button>
+        <button class="btn" onclick="showPanel('docs-pro', this)">العقود والرسالة التحفيزية</button>
+      </div>
+
+      <div id="coaching" class="panel active">
+        <h3>Coaching sportif — Abdelaziz Tayebi</h3>
+        <p>مواكبة شخصية شاملة تهدف إلى تحسين الأداء الرياضي والرفاه البدني والنفسي وتحقيق الأهداف الفردية أو الجماعية مقارنة بالتدريب التقليدي.</p>
+        <ul>
+          <li><strong>المحاور:</strong> المقدمة، الأهداف والمزايا، التوجهات والتقنيات الحديثة (الذكاء الاصطناعي، الواقع الافتراضي والمعزز، التغذية المخصصة، تحليل البيانات وتتبع الأداء، الطب الرياضي والنوم، التدريب عن بُعد، Biofeedback وNeurofeedback)، واختيار المدرب المناسب.</li>
+        </ul>
+      </div>
+
+      <div id="psy-sport" class="panel">
+        <h3>La psychologie sportive — Abdelaziz Tayebi</h3>
+        <p>دراسة تأثير العوامل النفسية على الأداء الرياضي والرفاه الذهني للرياضيين، وتطبيق الاستراتيجيات الذهنية أثناء التدريب والمنافسة.</p>
+        <ul>
+          <li><strong>المحاور الأساسية:</strong> إدارة الضغط، الثقة بالنفس، التركيز والتحفيز، التحكم في الانفعالات، التواصل، الاسترجاع والإعداد الذهني، وتدبير المسار الرياضي.</li>
+          <li><strong>التقنيات والنماذج:</strong> التصور الذهني، أهداف SMART، تقنيات الاسترخاء، التقييم الذاتي، التحليل بالفيديو، إدارة الفشل، مع الإشارة إلى أعمال <strong>Albert Bandura</strong> (الكفاءة الذاتية) و<strong>Pep Guardiola</strong>.</li>
+        </ul>
+      </div>
+
+      <div id="echauffement" class="panel">
+        <h3>L'échauffement en athlétisme (E.P.S)</h3>
+        <p>تحضير بدني ونفسي وتقني تدريجي قبل الجهد الرياضي لتقليل إصابات العضلات والمفاصل ورفع الجاهزية الحركية.</p>
+        <ul>
+          <li><strong>المبادئ والتدرج:</strong> التدرج في الشدة، المزاوجة بين التمارين الديناميكية والتمددات، إعطاء الأولوية للجودة والتقنية، والانتقال من الإحماء العام إلى الإحماء الخاص.</li>
+          <li><strong>العوامل والمكونات:</strong> العمر، الدافعية، توقيت اليوم، درجة الحرارة، تمدد العضلات (نشط، سلبي، ديناميكي، انقباض/استرخاء)، وتقوية الأحزمة العضلية (الحوضية والكتفية) ونماذج ألعاب القوى.</li>
+        </ul>
+      </div>
+
+      <div id="psy-scolaire" class="panel">
+        <h3>La psychologie scolaire</h3>
+        <p>مقاربة نفسية وتربوية في الوسط المدرسي لمواكبة الجوانب المعرفية والعلائقية والوجدانية للطفل والمراهق وتدبير صعوبات التعلم أو الاندماج.</p>
+        <ul>
+          <li><strong>المحاور الأساسية:</strong> الإشكالية، تعريف علم النفس المدرسي والأخصائي النفسي المدرسي، أدوار ومهام الأخصائي مع التلاميذ والأساتذة والإدارة والأسر، والتوجيه المدرسي.</li>
+          <li><strong>الاختبارات والتقييم:</strong> الإشارة إلى مقياس كونرز المعدّل (<strong>Échelle révisée de Conners — CRS-R</strong>) لتقييم السلوكيات والمشكلات السلوكية لدى الأطفال والمراهقين.</li>
+        </ul>
+      </div>
+
+      <div id="docs-pro" class="panel">
+        <h3>العقود المهنية ونموذج الرسالة التحفيزية</h3>
+        <ul>
+          <li><strong>عقود الشغل بالمغرب (Les contrats de travail):</strong> شروط صحة العقد (علاقة التبعية، وصف العمل، الأجرة)، وأنواع العقود: غير محدد المدة (CDI وفترة التجربة والإشعار وفق القانون 65-99)، محدد المدة (CDD)، عقد شغل الأجانب (المادة 516)، العمل المؤقت (Intérim)، وعقد الإدماج المهني (ANAPEC / برنامج إدماج).</li>
+          <li><strong>الرسالة التحفيزية (Lettre de motivation):</strong> هيكلة التقديم لشغل منصب أستاذ التربية البدنية والرياضية (Professeur d'EPS)، إبراز التكوين والكفاءات والخبرات والمبادرات التربوية والرياضية.</li>
+        </ul>
+      </div>
+    </main>
+
+    <!-- قسم الفيديوهات والإضافات التكوينية -->
+    <section class="glass-card" aria-label="الفيديوهات والإضافات">
+      <h2>الفيديوهات والإضافات التكوينية</h2>
+      <p class="subtitle">يمكنك هنا إدراج روابط تسجيلات الفيديوهات (مثل Vimeo أو YouTube) لكل محور وعرضها مباشرة داخل الصفحة أو حفظها محلياً على متصفحك.</p>
+
+      <div class="video-grid">
+        <div class="video-box">
+          <h4>فيديو 1: Coaching sportif</h4>
+          <p>تسجيل أو إضافة مرئية خاصة بمحور التدريب الرياضي مع أ. عبد العزيز الطيبي.</p>
+          <div class="video-link-row">
+            <input class="video-url-input" type="url" placeholder="ضع رابط Vimeo أو YouTube..." data-frame="frame-v1" />
+            <button class="btn" onclick="loadVideo(this)">تشغيل</button>
+          </div>
+          <div id="frame-v1" class="video-frame-wrap"></div>
+        </div>
+
+        <div class="video-box">
+          <h4>فيديو 2: La psychologie sportive</h4>
+          <p>تسجيل أو إضافة مرئية خاصة بالإعداد الذهني وعلم النفس الرياضي.</p>
+          <div class="video-link-row">
+            <input class="video-url-input" type="url" placeholder="ضع رابط Vimeo أو YouTube..." data-frame="frame-v2" />
+            <button class="btn" onclick="loadVideo(this)">تشغيل</button>
+          </div>
+          <div id="frame-v2" class="video-frame-wrap"></div>
+        </div>
+
+        <div class="video-box">
+          <h4>فيديو 3: L'échauffement en athlétisme</h4>
+          <p>تطبيقات عملية للإحماء العام والخاص وحركات ألعاب القوى والتربية البدنية.</p>
+          <div class="video-link-row">
+            <input class="video-url-input" type="url" placeholder="ضع رابط Vimeo أو YouTube..." data-frame="frame-v3" />
+            <button class="btn" onclick="loadVideo(this)">تشغيل</button>
+          </div>
+          <div id="frame-v3" class="video-frame-wrap"></div>
+        </div>
+
+        <div class="video-box">
+          <h4>إضافات وملاحظات الحصص</h4>
+          <p>مساحة سريعة لتدوين ملاحظات الحصص أو روابط الملفات الإضافية الخاصة بك.</p>
+          <div class="video-link-row">
+            <input id="extraNoteInput" class="video-url-input" type="text" placeholder="أضف ملاحظة أو رابط إضافي..." />
+            <button class="btn" onclick="addExtraNote()">إضافة</button>
+          </div>
+          <ul id="extraNotesList" style="margin-top:10px; padding-right:18px; font-size:0.9rem; color:#e2e8f0;"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- إشعار الحقوق القانوني -->
+    <section class="glass-card" aria-label="إشعار حقوق الملكية الفكرية">
+      <h2>إشعار حقوق الملكية الفكرية والاستخدام</h2>
+
+      <ul class="rights-list">
+        <li><strong>الأستاذ / المعد:</strong> عبد العزيز الطيبي (Abdelaziz Tayebi).</li>
+        <li><strong>المؤسسة:</strong> أكاديمية توكوسو للتكوين والاستشارات (TUCOSO ACADEMY).</li>
+        <li><strong>الكتب والمراجع:</strong> تعود حقوق المؤلفين والناشرين الأصليين لجميع الكتب والمراجع والدراسات والمصادر المعتمدة في هذه الدروس.</li>
+      </ul>
+
+      <div class="legal-warning">
+        <span class="legal-warning-title">تنبيه قانوني صارم:</span>
+        يُمنع منعاً كلياً نشر أو نسخ أو إعادة إنتاج أو تصوير أو توزيع أو مشاركة هذه الدروس كلياً أو جزئياً بأي وسيلة كانت إلا بإذن رسمي مسبق من المؤسسة، وكل من يخالف ذلك يعرّض نفسه للمساءلة والمتابعة القانونية وفق القوانين الجاري بها العمل.
+      </div>
+
+      <div class="footer-bar">
+        <span>جميع الحقوق محفوظة © أكاديمية توكوسو للتكوين والاستشارات &amp; أ. عبد العزيز الطيبي</span>
+        <span class="creator-tag">Created by Basidi Hicham</span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function showPanel(panelId, clickedBtn) {
+      document.querySelectorAll('.panel').forEach(panel => {
+        panel.classList.remove('active');
+        panel.style.display = '';
+      });
+      document.querySelectorAll('.tabs .btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      const target = document.getElementById(panelId);
+      target.classList.add('active');
+      clickedBtn.classList.add('active');
+    }
+
+    function filterContent() {
+      const query = document.getElementById('searchBox').value.trim().toLowerCase();
+      document.querySelectorAll('#searchableSection .panel').forEach(panel => {
+        if (!query) {
+          panel.style.display = panel.classList.contains('active') ? 'block' : '';
+          return;
+        }
+        const match = panel.innerText.toLowerCase().includes(query);
+        panel.style.display = match ? 'block' : 'none';
+      });
+    }
+
+    function toEmbedUrl(url) {
+      try {
+        const clean = url.trim();
+        if (!clean) return '';
+        if (clean.includes('vimeo.com/')) {
+          const id = clean.split('vimeo.com/')[1].split(/[?&/]/)[0];
+          if (id) return 'https://player.vimeo.com/video/' + id;
+        }
+        if (clean.includes('youtu.be/')) {
+          const id = clean.split('youtu.be/')[1].split(/[?&/]/)[0];
+          if (id) return 'https://www.youtube.com/embed/' + id;
+        }
+        if (clean.includes('youtube.com/watch')) {
+          const u = new URL(clean);
+          const id = u.searchParams.get('v');
+          if (id) return 'https://www.youtube.com/embed/' + id;
+        }
+        return clean;
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function loadVideo(btn) {
+      const input = btn.parentElement.querySelector('.video-url-input');
+      const frameId = input.getAttribute('data-frame');
+      const wrap = document.getElementById(frameId);
+      const embedUrl = toEmbedUrl(input.value);
+      if (!embedUrl) return;
+      wrap.innerHTML = '<iframe src="' + embedUrl + '" allowfullscreen loading="lazy"></iframe>';
+      wrap.classList.add('visible');
+    }
+
+    function addExtraNote() {
+      const input = document.getElementById('extraNoteInput');
+      const val = input.value.trim();
+      if (!val) return;
+      const li = document.createElement('li');
+      li.textContent = val;
+      document.getElementById('extraNotesList').appendChild(li);
+      input.value = '';
+    }
+  </script>
 </body>
 </html>
