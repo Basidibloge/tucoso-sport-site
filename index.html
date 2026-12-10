@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="author" content="Basidi Hicham" />
-  <title>منصة دروس الرياضة والفيديوهات وإشعار الحقوق — أكاديمية توكوسو</title>
+  <title>أكاديمية توكوسو — الدروس والفيديوهات والحقوق</title>
   <style>
     :root {
       --royal-blue: #0b1f4d;
@@ -12,7 +12,7 @@
       --turquoise: #00d2c6;
       --gold: #f5c451;
       --silver: #cbd5e1;
-      --glass-bg: rgba(15, 36, 84, 0.56);
+      --glass-bg: rgba(15, 36, 84, 0.58);
       --glass-border: rgba(245, 196, 81, 0.35);
     }
 
@@ -30,15 +30,15 @@
         radial-gradient(circle at 12% 18%, rgba(0, 210, 198, 0.18), transparent 40%),
         radial-gradient(circle at 88% 82%, rgba(245, 196, 81, 0.16), transparent 45%),
         linear-gradient(135deg, var(--deep-navy), var(--royal-blue));
-      padding: 24px;
+      padding: 20px;
       line-height: 1.75;
     }
 
-    .container {
-      max-width: 1020px;
+    .app-shell {
+      max-width: 1120px;
       margin: 0 auto;
       display: grid;
-      gap: 24px;
+      gap: 20px;
     }
 
     .glass-card {
@@ -48,11 +48,11 @@
       border: 1px solid var(--glass-border);
       border-top: 3px solid var(--gold);
       border-radius: 20px;
-      padding: 26px 28px;
+      padding: 24px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
     }
 
-    .header-top {
+    .top-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -61,8 +61,32 @@
       margin-bottom: 12px;
     }
 
+    h1 {
+      font-size: 1.45rem;
+      color: var(--turquoise);
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      color: var(--turquoise);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(203, 213, 225, 0.18);
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      color: var(--gold);
+      margin: 14px 0 8px;
+    }
+
+    h4 {
+      font-size: 0.98rem;
+      color: var(--turquoise);
+      margin-bottom: 6px;
+    }
+
     .badge {
-      display: inline-block;
       padding: 5px 14px;
       border-radius: 999px;
       font-size: 0.85rem;
@@ -71,169 +95,161 @@
       background: linear-gradient(90deg, var(--gold), #ffe08a);
     }
 
-    h1, h2 {
-      color: var(--turquoise);
-      font-weight: 700;
-    }
-
-    h1 {
-      font-size: 1.5rem;
-    }
-
-    h2 {
-      font-size: 1.25rem;
-      margin-bottom: 14px;
-      border-bottom: 1px solid rgba(203, 213, 225, 0.18);
-      padding-bottom: 10px;
-    }
-
     .subtitle {
       color: var(--silver);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
     }
 
-    .toolbar {
+    .page-nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       margin-top: 16px;
     }
 
-    .search-input {
-      flex: 1 1 240px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(0, 210, 198, 0.35);
-      background: rgba(6, 16, 40, 0.65);
-      color: #f8fafc;
-      font-size: 0.95rem;
-    }
-
-    .btn {
-      border: 1px solid rgba(0, 210, 198, 0.4);
-      background: rgba(6, 16, 40, 0.6);
+    .nav-btn {
+      border: 1px solid rgba(0, 210, 198, 0.38);
+      background: rgba(6, 16, 40, 0.62);
       color: #e2e8f0;
-      padding: 9px 16px;
+      padding: 8px 14px;
       border-radius: 12px;
-      cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
+      cursor: pointer;
       transition: 0.2s ease;
+      text-decoration: none;
+      display: inline-block;
     }
 
-    .btn.active,
-    .btn:hover {
+    .nav-btn.active,
+    .nav-btn:hover {
       background: linear-gradient(90deg, var(--turquoise), #38bdf8);
       color: var(--deep-navy);
       border-color: transparent;
     }
 
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .panel {
+    .page-view {
       display: none;
-      background: rgba(6, 16, 40, 0.48);
-      border: 1px solid rgba(0, 210, 198, 0.22);
-      border-radius: 16px;
-      padding: 20px;
     }
 
-    .panel.active {
+    .page-view.active {
       display: block;
     }
 
-    .panel h3 {
-      color: var(--gold);
-      margin-bottom: 10px;
-      font-size: 1.12rem;
+    .page-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(203, 213, 225, 0.14);
     }
 
-    .panel p,
-    .panel li {
-      color: #e2e8f0;
+    .player-box {
+      margin-top: 10px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(6, 16, 40, 0.7);
+    }
+
+    .player-box iframe {
+      width: 100%;
+      height: 220px;
+      border: 0;
+      display: block;
+    }
+
+    .fr-text {
+      direction: ltr;
+      text-align: left;
+      background: rgba(11, 31, 77, 0.72);
+      border-right: 4px solid var(--gold);
+      padding: 10px 14px;
+      border-radius: 10px;
       margin-bottom: 8px;
+      color: #f8fafc;
     }
 
-    .panel ul {
+    .ar-text {
+      background: rgba(0, 210, 198, 0.1);
+      border-right: 3px solid var(--turquoise);
+      padding: 9px 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      color: #e2e8f0;
+    }
+
+    ul.styled-list {
       padding-right: 20px;
+      margin-bottom: 12px;
     }
 
-    .video-grid {
+    ul.styled-list li {
+      margin-bottom: 8px;
+      color: #e2e8f0;
+    }
+
+    .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 16px;
       margin-top: 12px;
     }
 
-    .video-box {
-      background: rgba(6, 16, 40, 0.55);
+    .sub-card {
+      background: rgba(6, 16, 40, 0.58);
       border: 1px solid rgba(245, 196, 81, 0.25);
       border-radius: 14px;
       padding: 16px;
     }
 
-    .video-box h4 {
-      color: var(--turquoise);
-      margin-bottom: 6px;
-      font-size: 1rem;
+    .video-lesson-banner {
+      background: rgba(11, 31, 77, 0.78);
+      border-right: 4px solid var(--gold);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.92rem;
     }
 
-    .video-box p {
-      font-size: 0.88rem;
-      color: var(--silver);
-      margin-bottom: 10px;
-    }
-
-    .video-link-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .video-url-input {
-      flex: 1 1 160px;
-      padding: 7px 10px;
-      border-radius: 9px;
-      border: 1px solid rgba(0, 210, 198, 0.3);
-      background: rgba(15, 36, 84, 0.6);
-      color: #fff;
+    .session-meta {
       font-size: 0.85rem;
+      color: var(--silver);
+      margin-bottom: 8px;
     }
 
-    .video-frame-wrap {
-      margin-top: 10px;
+    .input-field {
+      flex: 1 1 200px;
+      padding: 9px 12px;
       border-radius: 10px;
-      overflow: hidden;
-      display: none;
+      border: 1px solid rgba(0, 210, 198, 0.35);
+      background: rgba(15, 36, 84, 0.65);
+      color: #fff;
+      font-size: 0.9rem;
     }
 
-    .video-frame-wrap.visible {
-      display: block;
-    }
-
-    .video-frame-wrap iframe {
-      width: 100%;
-      height: 190px;
-      border: 0;
+    .video-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
     }
 
     .rights-list {
       list-style: none;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .rights-list li {
       padding: 10px 14px;
       margin-bottom: 10px;
       border-radius: 12px;
-      background: rgba(6, 16, 40, 0.45);
+      background: rgba(6, 16, 40, 0.48);
       border-right: 4px solid var(--turquoise);
-      color: #e2e8f0;
     }
 
     .rights-list strong {
@@ -247,14 +263,7 @@
       border-radius: 14px;
       padding: 16px 18px;
       color: #fee2e2;
-      margin-bottom: 18px;
-    }
-
-    .legal-warning-title {
-      font-weight: 700;
-      color: #fca5a5;
-      margin-bottom: 6px;
-      display: block;
+      margin-bottom: 16px;
     }
 
     .footer-bar {
@@ -275,18 +284,14 @@
     }
 
     @media print {
-      .toolbar, .tabs, .video-link-row, .btn {
+      .page-nav, .page-actions, .video-controls, .nav-btn {
         display: none !important;
-      }
-      .panel {
-        display: block !important;
-        margin-bottom: 14px;
       }
       body {
         background: #fff;
         color: #000;
       }
-      .glass-card, .panel, .video-box, .rights-list li, .legal-warning {
+      .glass-card, .sub-card, .fr-text, .ar-text, .rights-list li, .legal-warning {
         background: #fff;
         color: #000;
         box-shadow: none;
@@ -295,130 +300,183 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- رأس الصفحة وأدوات الوصول -->
+  <div class="app-shell">
     <header class="glass-card">
-      <div class="header-top">
-        <h1>منصة دروس الرياضة والفيديوهات والموارد التدريبية</h1>
+      <div class="top-bar">
+        <h1>منصة دروس الرياضة والتربية البدنية — أكاديمية توكوسو</h1>
         <span class="badge">TUCOSO ACADEMY</span>
       </div>
       <p class="subtitle">
-        محتوى تكويني وبيداغوجي لأساتذة الرياضة والمتدربين — بإشراف وتأطير <strong>أ. عبد العزيز الطيبي (Abdelaziz Tayebi)</strong> داخل <strong>أكاديمية توكوسو للتكوين والاستشارات</strong>.
+        صفحات مستقلة لكل درس مع فيديوهات الحصص، وصفحة الفيديوهات الكاملة، وصفحات الإضافات والحقوق — بإشراف <strong>أ. عبد العزيز الطيبي (Abdelaziz Tayebi)</strong>.
       </p>
 
-      <div class="toolbar">
-        <input id="searchBox" class="search-input" type="text" placeholder="ابحث في الدروس أو المحاور أو الفيديوهات..." oninput="filterContent()" />
-        <button class="btn" onclick="window.print()">طباعة / حفظ PDF</button>
-      </div>
+      <nav class="page-nav" aria-label="التنقل بين الصفحات">
+        <button class="nav-btn active" data-page="page-videos" onclick="openPage('page-videos')">صفحة الفيديوهات (الحصص 01 إلى 13)</button>
+        <button class="nav-btn" data-page="page-echauffement" onclick="openPage('page-echauffement')">صفحة الإحماء</button>
+        <button class="nav-btn" data-page="page-coaching" onclick="openPage('page-coaching')">صفحة Coaching sportif</button>
+        <button class="nav-btn" data-page="page-psy-sport" onclick="openPage('page-psy-sport')">صفحة Psychologie sportive</button>
+        <button class="nav-btn" data-page="page-psy-scolaire" onclick="openPage('page-psy-scolaire')">صفحة Psychologie scolaire</button>
+        <button class="nav-btn" data-page="page-contrats" onclick="openPage('page-contrats')">صفحة العقود والرسالة</button>
+        <button class="nav-btn" data-page="page-additions" onclick="openPage('page-additions')">صفحة الإضافات والملاحظات</button>
+        <button class="nav-btn" data-page="page-rights" onclick="openPage('page-rights')">صفحة الحقوق والمراجع</button>
+      </nav>
     </header>
 
-    <!-- الدروس والمواد المرفقة -->
-    <main class="glass-card" id="searchableSection">
-      <h2>الدروس والمواد التكوينية</h2>
-
-      <div class="tabs" role="tablist" aria-label="أقسام الدروس والمواد">
-        <button class="btn active" onclick="showPanel('coaching', this)">Coaching sportif</button>
-        <button class="btn" onclick="showPanel('psy-sport', this)">La psychologie sportive</button>
-        <button class="btn" onclick="showPanel('echauffement', this)">L'échauffement en athlétisme</button>
-        <button class="btn" onclick="showPanel('psy-scolaire', this)">La psychologie scolaire</button>
-        <button class="btn" onclick="showPanel('docs-pro', this)">العقود والرسالة التحفيزية</button>
+    <!-- 1. صفحة الفيديوهات (جميع روابط الحصص من 01 إلى 13 المثبتة مع عنوان الدرس) -->
+    <section id="page-videos" class="page-view active glass-card">
+      <div class="page-actions">
+        <h2>صفحة الفيديوهات التكوينية — أستاذ التربية البدنية عن بُعد</h2>
+        <button class="nav-btn" onclick="window.print()">طباعة هذه الصفحة</button>
       </div>
+      <p class="subtitle">جميع تسجيلات الحصص التدريبية (الحصة رقم 01 إلى الحصة رقم 13) مرفقة بعنوان الدرس المخصص لها وجاهزة للمشاهدة المباشرة.</p>
 
-      <div id="coaching" class="panel active">
-        <h3>Coaching sportif — Abdelaziz Tayebi</h3>
-        <p>مواكبة شخصية شاملة تهدف إلى تحسين الأداء الرياضي والرفاه البدني والنفسي وتحقيق الأهداف الفردية أو الجماعية مقارنة بالتدريب التقليدي.</p>
-        <ul>
-          <li><strong>المحاور:</strong> المقدمة، الأهداف والمزايا، التوجهات والتقنيات الحديثة (الذكاء الاصطناعي، الواقع الافتراضي والمعزز، التغذية المخصصة، تحليل البيانات وتتبع الأداء، الطب الرياضي والنوم، التدريب عن بُعد، Biofeedback وNeurofeedback)، واختيار المدرب المناسب.</li>
-        </ul>
-      </div>
-
-      <div id="psy-sport" class="panel">
-        <h3>La psychologie sportive — Abdelaziz Tayebi</h3>
-        <p>دراسة تأثير العوامل النفسية على الأداء الرياضي والرفاه الذهني للرياضيين، وتطبيق الاستراتيجيات الذهنية أثناء التدريب والمنافسة.</p>
-        <ul>
-          <li><strong>المحاور الأساسية:</strong> إدارة الضغط، الثقة بالنفس، التركيز والتحفيز، التحكم في الانفعالات، التواصل، الاسترجاع والإعداد الذهني، وتدبير المسار الرياضي.</li>
-          <li><strong>التقنيات والنماذج:</strong> التصور الذهني، أهداف SMART، تقنيات الاسترخاء، التقييم الذاتي، التحليل بالفيديو، إدارة الفشل، مع الإشارة إلى أعمال <strong>Albert Bandura</strong> (الكفاءة الذاتية) و<strong>Pep Guardiola</strong>.</li>
-        </ul>
-      </div>
-
-      <div id="echauffement" class="panel">
-        <h3>L'échauffement en athlétisme (E.P.S)</h3>
-        <p>تحضير بدني ونفسي وتقني تدريجي قبل الجهد الرياضي لتقليل إصابات العضلات والمفاصل ورفع الجاهزية الحركية.</p>
-        <ul>
-          <li><strong>المبادئ والتدرج:</strong> التدرج في الشدة، المزاوجة بين التمارين الديناميكية والتمددات، إعطاء الأولوية للجودة والتقنية، والانتقال من الإحماء العام إلى الإحماء الخاص.</li>
-          <li><strong>العوامل والمكونات:</strong> العمر، الدافعية، توقيت اليوم، درجة الحرارة، تمدد العضلات (نشط، سلبي، ديناميكي، انقباض/استرخاء)، وتقوية الأحزمة العضلية (الحوضية والكتفية) ونماذج ألعاب القوى.</li>
-        </ul>
-      </div>
-
-      <div id="psy-scolaire" class="panel">
-        <h3>La psychologie scolaire</h3>
-        <p>مقاربة نفسية وتربوية في الوسط المدرسي لمواكبة الجوانب المعرفية والعلائقية والوجدانية للطفل والمراهق وتدبير صعوبات التعلم أو الاندماج.</p>
-        <ul>
-          <li><strong>المحاور الأساسية:</strong> الإشكالية، تعريف علم النفس المدرسي والأخصائي النفسي المدرسي، أدوار ومهام الأخصائي مع التلاميذ والأساتذة والإدارة والأسر، والتوجيه المدرسي.</li>
-          <li><strong>الاختبارات والتقييم:</strong> الإشارة إلى مقياس كونرز المعدّل (<strong>Échelle révisée de Conners — CRS-R</strong>) لتقييم السلوكيات والمشكلات السلوكية لدى الأطفال والمراهقين.</li>
-        </ul>
-      </div>
-
-      <div id="docs-pro" class="panel">
-        <h3>العقود المهنية ونموذج الرسالة التحفيزية</h3>
-        <ul>
-          <li><strong>عقود الشغل بالمغرب (Les contrats de travail):</strong> شروط صحة العقد (علاقة التبعية، وصف العمل، الأجرة)، وأنواع العقود: غير محدد المدة (CDI وفترة التجربة والإشعار وفق القانون 65-99)، محدد المدة (CDD)، عقد شغل الأجانب (المادة 516)، العمل المؤقت (Intérim)، وعقد الإدماج المهني (ANAPEC / برنامج إدماج).</li>
-          <li><strong>الرسالة التحفيزية (Lettre de motivation):</strong> هيكلة التقديم لشغل منصب أستاذ التربية البدنية والرياضية (Professeur d'EPS)، إبراز التكوين والكفاءات والخبرات والمبادرات التربوية والرياضية.</li>
-        </ul>
-      </div>
-    </main>
-
-    <!-- قسم الفيديوهات والإضافات التكوينية -->
-    <section class="glass-card" aria-label="الفيديوهات والإضافات">
-      <h2>الفيديوهات والإضافات التكوينية</h2>
-      <p class="subtitle">يمكنك هنا إدراج روابط تسجيلات الفيديوهات (مثل Vimeo أو YouTube) لكل محور وعرضها مباشرة داخل الصفحة أو حفظها محلياً على متصفحك.</p>
-
-      <div class="video-grid">
-        <div class="video-box">
-          <h4>فيديو 1: Coaching sportif</h4>
-          <p>تسجيل أو إضافة مرئية خاصة بمحور التدريب الرياضي مع أ. عبد العزيز الطيبي.</p>
-          <div class="video-link-row">
-            <input class="video-url-input" type="url" placeholder="ضع رابط Vimeo أو YouTube..." data-frame="frame-v1" />
-            <button class="btn" onclick="loadVideo(this)">تشغيل</button>
-          </div>
-          <div id="frame-v1" class="video-frame-wrap"></div>
-        </div>
-
-        <div class="video-box">
-          <h4>فيديو 2: La psychologie sportive</h4>
-          <p>تسجيل أو إضافة مرئية خاصة بالإعداد الذهني وعلم النفس الرياضي.</p>
-          <div class="video-link-row">
-            <input class="video-url-input" type="url" placeholder="ضع رابط Vimeo أو YouTube..." data-frame="frame-v2" />
-            <button class="btn" onclick="loadVideo(this)">تشغيل</button>
-          </div>
-          <div id="frame-v2" class="video-frame-wrap"></div>
-        </div>
-
-        <div class="video-box">
-          <h4>فيديو 3: L'échauffement en athlétisme</h4>
-          <p>تطبيقات عملية للإحماء العام والخاص وحركات ألعاب القوى والتربية البدنية.</p>
-          <div class="video-link-row">
-            <input class="video-url-input" type="url" placeholder="ضع رابط Vimeo أو YouTube..." data-frame="frame-v3" />
-            <button class="btn" onclick="loadVideo(this)">تشغيل</button>
-          </div>
-          <div id="frame-v3" class="video-frame-wrap"></div>
-        </div>
-
-        <div class="video-box">
-          <h4>إضافات وملاحظات الحصص</h4>
-          <p>مساحة سريعة لتدوين ملاحظات الحصص أو روابط الملفات الإضافية الخاصة بك.</p>
-          <div class="video-link-row">
-            <input id="extraNoteInput" class="video-url-input" type="text" placeholder="أضف ملاحظة أو رابط إضافي..." />
-            <button class="btn" onclick="addExtraNote()">إضافة</button>
-          </div>
-          <ul id="extraNotesList" style="margin-top:10px; padding-right:18px; font-size:0.9rem; color:#e2e8f0;"></ul>
-        </div>
-      </div>
+      <div id="sessionsGrid" class="cards-grid"></div>
     </section>
 
-    <!-- إشعار الحقوق القانوني -->
-    <section class="glass-card" aria-label="إشعار حقوق الملكية الفكرية">
-      <h2>إشعار حقوق الملكية الفكرية والاستخدام</h2>
+    <!-- 2. صفحة درس الإحماء -->
+    <section id="page-echauffement" class="page-view glass-card">
+      <div class="page-actions">
+        <h2>صفحة درس: L'échauffement en athlétisme (الإحماء والشرح)</h2>
+        <button class="nav-btn" onclick="window.print()">طباعة هذه الصفحة</button>
+      </div>
+
+      <div class="sub-card" style="margin-bottom:16px;">
+        <div class="video-lesson-banner">عنوان الدرس: L'échauffement en athlétisme — الإحماء في ألعاب القوى (الحصة 03)</div>
+        <div class="player-box" data-vimeo="https://vimeo.com/1231346805/b5f68f703b?share=copy&fl=sv&fe=ci"></div>
+      </div>
+
+      <h3>2. الإطالات العضلية بعد ارتفاع نبض القلب</h3>
+      <div class="fr-text">2 : Votre rythme cardiaque sera alors plus élevé, vos muscles des jambes et des cuises seront échauffés. Il faudra alors les étirer.<br>2 à 3 fois 6 secondes par exercice et par côté.</div>
+      <div class="ar-text"><strong>الشرح:</strong> يرتفع نبض القلب وتصبح عضلات الساقين والفخذين مُحمّاة، فنقوم بإطالتها من 2 إلى 3 مرات لمدة 6 ثوانٍ لكل تمرين ولكل جهة.</div>
+
+      <h3>3. العضلات الخلفية للفخذ (Ischions jambiers)</h3>
+      <div class="fr-text">3: Pour les ischions jambiers (arrière de la cuisse): par une bascule du buste vers la jambe avant avec le pied en extension ou avec le pied en flexion pour y ajouter un étirement du mollet</div>
+      <div class="ar-text"><strong>الشرح:</strong> لإطالة خلف الفخذ نميل بالجذع نحو الرجل الأمامية مع إبقاء القدم ممدودة أو مثنية للأعلى لإضافة إطالة لعضلة السمانة.</div>
+
+      <h3>4. العضلة الرباعية الأمامية للفخذ (Quadriceps)</h3>
+      <div class="fr-text">4: Pour les quadriceps (avant de la cuisse) il vous faut attraper votre pied et, en le tirant, l'amener vers l'arrière. la jambe d'appui et le buste sont alignés vous éviteriez de vous pencher en avant.</div>
+      <div class="ar-text"><strong>الشرح:</strong> لإطالة أمام الفخذ نمسك القدم ونسحبها بلطف نحو الخلف مع الحفاظ على استقامة رجل الارتكاز والجذع وتجنب الانحناء للأمام.</div>
+
+      <h3>5. العضلات المقربة داخل الفخذ (Adducteurs)</h3>
+      <div class="fr-text">5: Pour les adducteurs (intérieur de la cuisse)<br>vous passerez d'un côté à l'autre en conservant un membre inférieur en extension et le pied en contact avec le sol</div>
+      <div class="ar-text"><strong>الشرح:</strong> لإطالة داخل الفخذ ننتقل من جانب إلى آخر مع إبقاء إحدى الرجلين ممدودة والقدم ملامسة للأرض.</div>
+
+      <h3>6. عضلات السمانة (Mollets)</h3>
+      <div class="fr-text">6: Pour les mollets<br>Le poids du corps est sur la jambe avant. Votre intention sera d'enfoncer dans le sol le talon de la jambe arrière qui devra être tendue.</div>
+      <div class="ar-text"><strong>الشرح:</strong> لإطالة السمانة نضع ثقل الجسم على الرجل الأمامية وندفع كعب الرجل الخلفية نحو الأرض مع بقائها ممدودة.</div>
+
+      <h3>7. الاستعداد للجري السريع</h3>
+      <div class="fr-text">7: Pour vous préparer à courir vite. Vous effectuerez des courses avec les jambes tendues (3 x 20m) des courses en montées de genoux (2 x 20m).</div>
+      <div class="ar-text"><strong>الشرح:</strong> للتهيؤ للسرعة ننفذ جرياً برجلين ممدودتين (3 × 20 م) وجرياً برفع الركبتين للأعلى (2 × 20 م).</div>
+
+      <h3>8. إحماء الجزء العلوي من الجسم</h3>
+      <div class="fr-text">8: Pour échauffer le haut du corps, vous commencerez par effectuer des cercles de plus en plus grands avec les bras dans un sens puis dans l'autre .</div>
+      <div class="ar-text"><strong>الشرح:</strong> لإحماء الجزء العلوي نرسم دوائر بالذراعين تكبر تدريجياً في اتجاه ثم في الاتجاه المعاكس.</div>
+    </section>
+
+    <!-- 3. صفحة درس Coaching sportif -->
+    <section id="page-coaching" class="page-view glass-card">
+      <div class="page-actions">
+        <h2>صفحة درس: Coaching sportif — ABDELAZIZ TAYEBI</h2>
+        <button class="nav-btn" onclick="window.print()">طباعة هذه الصفحة</button>
+      </div>
+
+      <div class="sub-card" style="margin-bottom:16px;">
+        <div class="video-lesson-banner">عنوان الدرس: Coaching sportif — التدريب الرياضي (الحصة 01)</div>
+        <div class="player-box" data-vimeo="https://vimeo.com/1226664711/d973b1437e?share=copy&fl=sv&fe=ci"></div>
+      </div>
+
+      <div class="fr-text">01/ Introduction: Le coaching sportif est un processus d'accompagnement personnalisé visant à améliorer les performances sportives, le bien-être physique et mental, ainsi que la réalisation des objectifs sportifs d'un individu ou d'une équipe.</div>
+      <div class="ar-text"><strong>الشرح:</strong> مواكبة فردية أو جماعية شاملة تهدف لتطوير الأداء الرياضي والرفاه البدني والنفسي وتحقيق الأهداف، وتتميز عن التدريب التقليدي بالتخصيص، التطوير الذاتي، الإدارة الذهنية، والمواكبة المستمرة.</div>
+
+      <ul class="styled-list">
+        <li><strong>الأهداف والمزايا:</strong> تحسين الأداء الرياضي، تحقيق أهداف محددة، تدبير الوزن واللياقة، الوقاية من الإصابات، ونجاعة الوقت والتقييم المستمر.</li>
+        <li><strong>التقنيات والتوجهات:</strong> المدرب الافتراضي والتطبيقات، الذكاء الاصطناعي (IA)، الواقع الافتراضي والمعزز (RV / RA)، التغذية المخصصة، تحليل البيانات، التأهيل، النوم، التدريب عن بُعد، وBiofeedback وNeurofeedback.</li>
+        <li><strong>اختيار المدرب:</strong> تقييم الشخصية والأسلوب، اللقاء المباشر، التحقق من الخبرة والمؤهلات، تحديد الأهداف، فترة تجريبية، المراجع، والتكلفة والتوفر.</li>
+      </ul>
+    </section>
+
+    <!-- 4. صفحة درس La Psychologie Sportif -->
+    <section id="page-psy-sport" class="page-view glass-card">
+      <div class="page-actions">
+        <h2>صفحة درس: La Psychologie Sportif — Abdelaziz Tayebi</h2>
+        <button class="nav-btn" onclick="window.print()">طباعة هذه الصفحة</button>
+      </div>
+
+      <div class="sub-card" style="margin-bottom:16px;">
+        <div class="video-lesson-banner">عنوان الدرس: La Psychologie Sportif — علم النفس الرياضي (الحصة 02)</div>
+        <div class="player-box" data-vimeo="https://vimeo.com/1228915452/663f0594b5?share=copy&fl=sv&fe=ci"></div>
+      </div>
+
+      <div class="fr-text">Plan: 1. Introduction — 2. L’influence de la psychologie sur les performances sportives des athlètes — 3. La psychologie sportive et le bien être — 4. Les techniques et les stratégies psychologiques — 5. Conclusion.</div>
+      <div class="ar-text"><strong>الشرح:</strong> يبرز الدرس أثر العوامل النفسية على الأداء والرفاه الذهني للرياضي وكيفية استخدام الاستراتيجيات النفسية في التدريب والمنافسة.</div>
+
+      <ul class="styled-list">
+        <li><strong>تأثير علم النفس على الأداء:</strong> إدارة الضغط، الثقة بالنفس، الذهنية والتحفيز والتركيز، إدارة الانفعالات، التواصل، الاسترجاع والإعداد الذهني، وتدبير المسار الرياضي.</li>
+        <li><strong>التقنيات والاستراتيجيات:</strong> التصور الذهني، أهداف SMART، تقنيات الاسترخاء، التقييم الذاتي، التحليل بالفيديو، وإدارة الفشل.</li>
+        <li><strong>الرفاه والنماذج:</strong> إبراز إسهامات <strong>Albert Bandura</strong> (الكفاءة الذاتية) و<strong>Pep Guardiola</strong> (المقاربة الشاملة للجانب الذهني والبدني والرفاه).</li>
+      </ul>
+    </section>
+
+    <!-- 5. صفحة درس La psychologie scolaire -->
+    <section id="page-psy-scolaire" class="page-view glass-card">
+      <div class="page-actions">
+        <h2>صفحة درس: La psychologie scolaire</h2>
+        <button class="nav-btn" onclick="window.print()">طباعة هذه الصفحة</button>
+      </div>
+
+      <div class="sub-card" style="margin-bottom:16px;">
+        <div class="video-lesson-banner">عنوان الدرس: La psychologie scolaire — علم النفس المدرسي (الحصة 04)</div>
+        <div class="player-box" data-vimeo="https://vimeo.com/1233112885/5653c76b38?share=copy&fl=sv&fe=ci"></div>
+      </div>
+
+      <div class="fr-text">La psychologie scolaire intervient pour des problématiques qui peuvent toucher à la fois les aspects cognitifs, relationnels et affectifs de l'enfant et/ou l'adolescent.</div>
+      <div class="ar-text"><strong>الشرح:</strong> تدخّل نفسي وتربوي في الوسط المدرسي لمواكبة التلاميذ عند مواجهة صعوبات وجدانية أو علائقية أو تعليمية أو سلوكية أو في الاندماج، بتنسيق مع الأسرة والطاقم التربوي والإدارة.</div>
+
+      <ul class="styled-list">
+        <li><strong>محاور الملف:</strong> تعريف علم النفس المدرسي والأخصائي النفسي المدرسي، أدوار ومهام الأخصائي النفسي المدرسي، والاختبارات المستعملة مع المراهق (مثل مقياس كونرز المعدّل CRS-R).</li>
+      </ul>
+    </section>
+
+    <!-- 6. صفحة العقود والرسالة التحفيزية -->
+    <section id="page-contrats" class="page-view glass-card">
+      <div class="page-actions">
+        <h2>صفحة: Les contrats de travail &amp; Lettre de motivation</h2>
+        <button class="nav-btn" onclick="window.print()">طباعة هذه الصفحة</button>
+      </div>
+
+      <div class="sub-card" style="margin-bottom:16px;">
+        <div class="video-lesson-banner">عنوان الدرس: Les contrats de travail &amp; Lettre de motivation (الحصة 13)</div>
+        <div class="player-box" data-vimeo="https://vimeo.com/1253329354?share=copy&fl=sv&fe=ci"></div>
+      </div>
+
+      <ul class="styled-list">
+        <li><strong>عقود الشغل (Les contrats de travail):</strong> شروط العقد (التبعية، وصف العمل، الأجرة)، وأنواعه: غير محدد المدة (CDI وفترة التجربة والإشعار وفق القانون 65-99)، محدد المدة (CDD)، عقود الأجانب (المادة 516 وتأشيرة الشغل)، العمل المؤقت (Intérim)، وعقود الإدماج (ANAPEC).</li>
+        <li><strong>الرسالة التحفيزية (Lettre de motivation):</strong> هيكلة الرسالة ونموذج الترشح لمنصب أستاذ التربية البدنية والرياضية (Professeur d'EPS).</li>
+      </ul>
+    </section>
+
+    <!-- 7. صفحة الإضافات والملاحظات -->
+    <section id="page-additions" class="page-view glass-card">
+      <div class="page-actions">
+        <h2>صفحة الإضافات والملاحظات الشخصية</h2>
+        <button class="nav-btn" onclick="window.print()">طباعة هذه الصفحة</button>
+      </div>
+      <p class="subtitle">أضف ملاحظاتك أو روابطك أو ملخصاتك الإضافية لكل درس.</p>
+
+      <div class="video-controls">
+        <input id="noteInput" class="input-field" type="text" placeholder="اكتب ملاحظة أو إضافة جديدة..." />
+        <button class="nav-btn" onclick="saveNote()">حفظ الإضافة</button>
+      </div>
+      <ul id="notesContainer" class="styled-list" style="margin-top:14px;"></ul>
+    </section>
+
+    <!-- 8. صفحة الحقوق والمراجع -->
+    <section id="page-rights" class="page-view glass-card">
+      <div class="page-actions">
+        <h2>صفحة الحقوق والمراجع</h2>
+        <button class="nav-btn" onclick="window.print()">طباعة هذه الصفحة</button>
+      </div>
 
       <ul class="rights-list">
         <li><strong>الأستاذ / المعد:</strong> عبد العزيز الطيبي (Abdelaziz Tayebi).</li>
@@ -427,7 +485,7 @@
       </ul>
 
       <div class="legal-warning">
-        <span class="legal-warning-title">تنبيه قانوني صارم:</span>
+        <strong>تنبيه قانوني صارم:</strong>
         يُمنع منعاً كلياً نشر أو نسخ أو إعادة إنتاج أو تصوير أو توزيع أو مشاركة هذه الدروس كلياً أو جزئياً بأي وسيلة كانت إلا بإذن رسمي مسبق من المؤسسة، وكل من يخالف ذلك يعرّض نفسه للمساءلة والمتابعة القانونية وفق القوانين الجاري بها العمل.
       </div>
 
@@ -439,73 +497,159 @@
   </div>
 
   <script>
-    function showPanel(panelId, clickedBtn) {
-      document.querySelectorAll('.panel').forEach(panel => {
-        panel.classList.remove('active');
-        panel.style.display = '';
-      });
-      document.querySelectorAll('.tabs .btn').forEach(btn => {
-        btn.classList.remove('active');
-      });
-      const target = document.getElementById(panelId);
-      target.classList.add('active');
-      clickedBtn.classList.add('active');
-    }
+    const SESSIONS = [
+      {
+        title: "الحصة التدريبية رقم 01 — البرنامج التدريبي",
+        lessonTitle: "عنوان الدرس: Coaching sportif — التدريب الرياضي",
+        meta: "إرسال: 15/09 — Majda Tucoso Academy",
+        url: "https://vimeo.com/1226664711/d973b1437e?share=copy&fl=sv&fe=ci"
+      },
+      {
+        title: "الحصة التدريبية رقم 02",
+        lessonTitle: "عنوان الدرس: La Psychologie Sportif — علم النفس الرياضي",
+        meta: "تاريخ الحصة: 19/09/26 | إرسال: 21/09 — Majda Tucoso Academy",
+        url: "https://vimeo.com/1228915452/663f0594b5?share=copy&fl=sv&fe=ci"
+      },
+      {
+        title: "الحصة التدريبية رقم 03",
+        lessonTitle: "عنوان الدرس: L'échauffement en athlétisme — الإحماء في ألعاب القوى",
+        meta: "تاريخ الحصة: 26/09/26 | إرسال: 29/09 — Hajar Tucoso Academy",
+        url: "https://vimeo.com/1231346805/b5f68f703b?share=copy&fl=sv&fe=ci"
+      },
+      {
+        title: "الحصة التدريبية رقم 04",
+        lessonTitle: "عنوان الدرس: La psychologie scolaire — علم النفس المدرسي",
+        meta: "تاريخ الحصة: 03/10/26 | إرسال: 05/10 — Majda Tucoso Academy",
+        url: "https://vimeo.com/1233112885/5653c76b38?share=copy&fl=sv&fe=ci"
+      },
+      {
+        title: "الحصة التدريبية رقم 05",
+        lessonTitle: "عنوان الدرس: Coaching sportif — إعداد البرامج والتقنيات",
+        meta: "تاريخ الحصة: 10/10/26 | إرسال: 12/10 — Majda Tucoso Academy",
+        url: "https://vimeo.com/1235143501/7d8dd20a7b?share=copy&fl=sv&fe=ci"
+      },
+      {
+        title: "الحصة التدريبية رقم 06",
+        lessonTitle: "عنوان الدرس: La Psychologie Sportif — الإعداد الذهني والضغط",
+        meta: "تاريخ الحصة: 17/10/26 | إرسال: 19/10 — Majda Tucoso Academy",
+        url: "https://vimeo.com/1237338986/c017a196aa?share=copy&fl=sv&fe=ci"
+      },
+      {
+        title: "الحصة التدريبية رقم 07",
+        lessonTitle: "عنوان الدرس: L'échauffement en athlétisme — التدرج والمرونة",
+        meta: "تاريخ الحصة: 24/10/26 | إرسال: 26/10 — Majda Tucoso Academy",
+        url: "https://vimeo.com/1239563327/038c3cdd3c?share=copy&fl=sv&fe=ci"
+      },
+      {
+        title: "الحصة التدريبية رقم 08",
+        lessonTitle: "عنوان الدرس: La psychologie scolaire — المواكبة والتقييم",
+        meta: "تاريخ الحصة: 31/10/26 | إرسال: 02/11 — Majda Tucoso Academy",
+        url: "https://vimeo.com/1242374040/85a14a6e27?fl=ip&fe=ec&share=copy"
+      },
+      {
+        title: "الحصة التدريبية رقم 09",
+        lessonTitle: "عنوان الدرس: Coaching sportif — متابعة الأداء والاسترجاع",
+        meta: "تاريخ الحصة: 07/11/26 | إرسال: 09/11 — Majda Tucoso Academy",
+        url: "https://vimeo.com/1245199403?share=copy&fl=sv&fe=ci"
+      },
+      {
+        title: "الحصة التدريبية رقم 10",
+        lessonTitle: "عنوان الدرس: La Psychologie Sportif — الدافعية والثقة بالنفس",
+        meta: "تاريخ الحصة: 14/11/26 | إرسال: 16/11 — Majda Tucoso Academy",
+        url: "https://vimeo.com/1247267346?share=copy&fl=sv&fe=ci"
+      },
+      {
+        title: "الحصة التدريبية رقم 11",
+        lessonTitle: "عنوان الدرس: L'échauffement en athlétisme — السرعة والقفز والرمي",
+        meta: "تاريخ الحصة: 21/11/26 | إرسال: 23/11 — Majda Tucoso Academy",
+        url: "https://vimeo.com/1249410729?share=copy&fl=sv&fe=ci"
+      },
+      {
+        title: "الحصة التدريبية رقم 12",
+        lessonTitle: "عنوان الدرس: La psychologie scolaire — التوجيه والدعم المدرسي",
+        meta: "تاريخ الحصة: 28/11/26 | إرسال: 01/12 — Majda Tucoso Academy",
+        url: "https://vimeo.com/1251730642?share=copy&fl=sv&fe=ci"
+      },
+      {
+        title: "الحصة التدريبية رقم 13",
+        lessonTitle: "عنوان الدرس: Les contrats de travail & Lettre de motivation",
+        meta: "تاريخ الحصة: 05/12/26 | إرسال: 07/12 — Majda Tucoso Academy",
+        url: "https://vimeo.com/1253329354?share=copy&fl=sv&fe=ci"
+      }
+    ];
 
-    function filterContent() {
-      const query = document.getElementById('searchBox').value.trim().toLowerCase();
-      document.querySelectorAll('#searchableSection .panel').forEach(panel => {
-        if (!query) {
-          panel.style.display = panel.classList.contains('active') ? 'block' : '';
-          return;
-        }
-        const match = panel.innerText.toLowerCase().includes(query);
-        panel.style.display = match ? 'block' : 'none';
-      });
-    }
-
-    function toEmbedUrl(url) {
+    function buildVimeoEmbed(rawUrl) {
       try {
-        const clean = url.trim();
-        if (!clean) return '';
-        if (clean.includes('vimeo.com/')) {
-          const id = clean.split('vimeo.com/')[1].split(/[?&/]/)[0];
-          if (id) return 'https://player.vimeo.com/video/' + id;
-        }
-        if (clean.includes('youtu.be/')) {
-          const id = clean.split('youtu.be/')[1].split(/[?&/]/)[0];
-          if (id) return 'https://www.youtube.com/embed/' + id;
-        }
-        if (clean.includes('youtube.com/watch')) {
-          const u = new URL(clean);
-          const id = u.searchParams.get('v');
-          if (id) return 'https://www.youtube.com/embed/' + id;
-        }
-        return clean;
+        const clean = rawUrl.trim();
+        const match = clean.match(/vimeo\.com\/(\d+)(?:\/([a-zA-Z0-9]+))?/);
+        if (!match) return '';
+        const videoId = match[1];
+        const hash = match[2];
+        const src = hash
+          ? `https://player.vimeo.com/video/${videoId}?h=${hash}`
+          : `https://player.vimeo.com/video/${videoId}`;
+        return `<iframe src="${src}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
       } catch (e) {
         return '';
       }
     }
 
-    function loadVideo(btn) {
-      const input = btn.parentElement.querySelector('.video-url-input');
-      const frameId = input.getAttribute('data-frame');
-      const wrap = document.getElementById(frameId);
-      const embedUrl = toEmbedUrl(input.value);
-      if (!embedUrl) return;
-      wrap.innerHTML = '<iframe src="' + embedUrl + '" allowfullscreen loading="lazy"></iframe>';
-      wrap.classList.add('visible');
+    function renderSessions() {
+      const grid = document.getElementById('sessionsGrid');
+      grid.innerHTML = SESSIONS.map(s => `
+        <article class="sub-card">
+          <h4>${s.title} — أستاذ التربية البدنية عن بُعد</h4>
+          <div class="video-lesson-banner">${s.lessonTitle}</div>
+          <p class="session-meta">${s.meta}</p>
+          <div class="player-box">${buildVimeoEmbed(s.url)}</div>
+          <div class="video-controls">
+            <a class="nav-btn" href="${s.url}" target="_blank" rel="noopener noreferrer">فتح في Vimeo</a>
+          </div>
+        </article>
+      `).join('');
     }
 
-    function addExtraNote() {
-      const input = document.getElementById('extraNoteInput');
-      const val = input.value.trim();
-      if (!val) return;
+    function hydrateStaticPlayers() {
+      document.querySelectorAll('.player-box[data-vimeo]').forEach(box => {
+        const url = box.getAttribute('data-vimeo');
+        if (url && !box.innerHTML.trim()) {
+          box.innerHTML = buildVimeoEmbed(url);
+        }
+      });
+    }
+
+    function openPage(pageId) {
+      document.querySelectorAll('.page-view').forEach(view => {
+        view.classList.remove('active');
+      });
+      document.querySelectorAll('.nav-btn[data-page]').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-page') === pageId);
+      });
+      const target = document.getElementById(pageId);
+      if (target) {
+        target.classList.add('active');
+        history.replaceState(null, '', '#' + pageId);
+      }
+    }
+
+    function saveNote() {
+      const input = document.getElementById('noteInput');
+      const text = input.value.trim();
+      if (!text) return;
       const li = document.createElement('li');
-      li.textContent = val;
-      document.getElementById('extraNotesList').appendChild(li);
+      li.textContent = text;
+      document.getElementById('notesContainer').appendChild(li);
       input.value = '';
     }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSessions();
+      hydrateStaticPlayers();
+      const hash = window.location.hash.replace('#', '');
+      if (hash && document.getElementById(hash)) {
+        openPage(hash);
+      }
+    });
   </script>
 </body>
 </html>
